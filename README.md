@@ -1,111 +1,97 @@
-# 📊 YouTube Ad Revenue Predictor
+# YouTube Ad Revenue Predictor
 
-## 📌 Project Overview
+This machine learning project estimates YouTube video ad revenue in US dollars using video performance and audience information. It compares five regression models and uses the selected Lasso model in a Streamlit app.
 
-The **YouTube Ad Revenue Predictor** is a Machine Learning project designed to estimate the potential ad revenue of YouTube videos based on video performance metrics such as views, likes, comments, watch time, subscribers, and other attributes.
+## Dataset
 
-This project demonstrates the full Machine Learning workflow including data preprocessing, feature engineering, model training, evaluation, selection of the best model, and deployment using Streamlit.
+The project uses [youtube_ad_revenue_dataset.csv](youtube_ad_revenue_dataset.csv).
 
----
+| Field | Description |
+| --- | --- |
+| `views` | Total video views |
+| `likes` | Number of likes |
+| `comments` | Number of comments |
+| `watch_time_minutes` | Total watch time in minutes |
+| `video_length_minutes` | Video duration in minutes |
+| `subscribers` | Channel subscriber count |
+| `category` | Video category |
+| `device` | Viewer device type |
+| `country` | Viewer country |
+| `ad_revenue_usd` | Ad revenue in US dollars, the prediction target |
 
-## 🎯 Project Objective
+## Machine Learning Workflow
 
-The main objective of this project is to:
+1. Remove duplicate records and unused columns.
+2. Calculate engagement rate as `(likes + comments) / views`. The app uses zero when views are zero.
+3. One-hot encode category, device, and country, then split the data into training and test sets.
+4. Compare five regression models using R², Root Mean Squared Error (RMSE), and Mean Absolute Error (MAE).
+5. Save the selected model and the feature order used for predictions.
 
-- Predict YouTube ad revenue using machine learning
-- Compare multiple regression models
-- Select the best-performing model
-- Deploy the model using Streamlit
-- Build a user-friendly web application
+## Model Results
 
----
+**Lasso Regression** had the highest R² and lowest RMSE and MAE in the recorded comparison.
 
-## 📂 Dataset Information
+| Model | R² | RMSE (USD) | MAE (USD) |
+| --- | ---: | ---: | ---: |
+| Linear Regression | 0.952571 | 13.480407 | 3.111783 |
+| Ridge Regression | 0.952578 | 13.479530 | 3.107150 |
+| **Lasso Regression** | **0.952587** | **13.478247** | **3.075340** |
+| Decision Tree | 0.898771 | 19.694058 | 5.367573 |
+| Random Forest | 0.949876 | 13.858107 | 3.587764 |
 
-The dataset contains the following features:
+[View the model comparison screenshot](screenshots/model_results.png)
 
-- **views** — Total video views  
-- **likes** — Number of likes  
-- **comments** — Number of comments  
-- **watch_time_minutes** — Total watch time  
-- **video_length_minutes** — Length of video  
-- **subscribers** — Channel subscribers  
-- **category** — Video category  
-- **device** — Device type  
-- **country** — Viewer country  
-- **ad_revenue_usd** — Target variable (Revenue)
+## How to Run the Project
 
----
+### 1. Download or clone the project
 
-## ⚙️ Technologies Used
+To download the files, use [Download ZIP](https://github.com/raginiboya/content-monetization-project/archive/refs/heads/main.zip), extract the ZIP, and open the extracted folder in VS Code.
 
-- Python  
-- Pandas  
-- NumPy  
-- Scikit-learn  
-- Streamlit  
-- Pickle  
-- VS Code  
-
----
-
-## 🔧 Machine Learning Workflow
-
-### 1️⃣ Data Preprocessing
-
-- Removed duplicate records  
-- Dropped unnecessary columns  
-- Created engagement rate feature  
-- Applied One-Hot Encoding  
-- Split dataset into training and testing sets  
-
----
-
-### 2️⃣ Models Used
-
-The following regression models were trained and evaluated:
-
-- Linear Regression  
-- Ridge Regression  
-- Lasso Regression  
-- Decision Tree Regressor  
-- Random Forest Regressor  
-
----
-
-### 3️⃣ Model Evaluation Metrics
-
-Models were evaluated using:
-
-- **R² Score**
-- **RMSE (Root Mean Squared Error)**
-- **MAE (Mean Absolute Error)**
-
----
-
-## 🏆 Best Model Selected
-
-**Lasso Regression** was selected as the best-performing model based on lowest RMSE and MAE values.
-
----
-
-## 🚀 Deployment
-
-The trained model was deployed using **Streamlit** to create an interactive web application.
-
-Users can:
-
-- Enter video details
-- Select category, device, and country
-- Predict estimated ad revenue instantly
-
----
-
-## 🖥️ How to Run the Project
-
-Follow these steps:
-
-### Step 1 — Install Dependencies
+To clone the repository with Git, run these commands.
 
 ```bash
-pip install -r requirements.txt
+git clone https://github.com/raginiboya/content-monetization-project.git
+cd content-monetization-project
+```
+
+### 2. Install the dependencies
+
+Run this command in a terminal opened in the project folder.
+
+```bash
+python -m pip install -r requirements.txt
+```
+
+### 3. Start the Streamlit app
+
+```bash
+python -m streamlit run app.py
+```
+
+Open the local URL printed in the terminal. The default address is [http://localhost:8501](http://localhost:8501).
+
+### 4. Make a prediction
+
+Enter the video metrics, choose a category, device, and country, and click **Predict Revenue**. The app displays the estimated ad revenue in USD.
+
+![Streamlit app showing an estimated ad revenue result](screenshots/app_prediction.png)
+
+## Project Files
+
+| File | Purpose |
+| --- | --- |
+| [app.py](app.py) | Streamlit interface and prediction logic |
+| [lasso_model.pkl](lasso_model.pkl) | Saved Lasso regression model |
+| [features.pkl](features.pkl) | Feature names in the order expected by the model |
+| [requirements.txt](requirements.txt) | Python dependencies |
+| [youtube_ad_revenue_dataset.csv](youtube_ad_revenue_dataset.csv) | Project dataset |
+| [content_monetization_modeler.ipynb](content_monetization_modeler.ipynb) | Training notebook file, currently empty on GitHub |
+| [screenshots/](screenshots/) | App and model results screenshots |
+
+## Technologies Used
+
+Python, pandas, NumPy, scikit-learn, Streamlit, and Python's `pickle` module.
+
+## Author
+
+**Ragini Boya**
