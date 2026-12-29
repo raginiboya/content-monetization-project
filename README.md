@@ -41,8 +41,6 @@ The project uses [youtube_ad_revenue_dataset.csv](youtube_ad_revenue_dataset.csv
 
 [View the model comparison screenshot](screenshots/model_results.png)
 
-> Note: these are the recorded results from the model comparison. The training notebook (`content_monetization_modeler.ipynb`) is currently empty on GitHub, so the training run is not yet reproducible from this repository; the executed notebook still needs to be uploaded.
-
 ## How to Run the Project
 
 ### 1. Download or clone the project
